@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skills.graph :: Zain</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1117;color:#c9d1d9;font-family:'Fira Code',Consolas,monospace;overflow:hidden}
+svg{width:100%;height:100%;display:block;cursor:grab}
+#ui{position:fixed;top:14px;left:14px;display:flex;gap:10px;align-items:center;z-index:2}
+#q{background:#0d1117cc;border:1px solid #00ff41;color:#00ff41;padding:8px 12px;font:inherit;border-radius:6px;outline:none;width:220px}
+#info{position:fixed;left:14px;bottom:14px;color:#00ff41;font-size:13px;max-width:70vw}
+#leg{position:fixed;right:14px;top:14px;font-size:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+#leg span{cursor:pointer;opacity:.9}#leg span:hover{opacity:1;text-shadow:0 0 8px currentColor}
+.l{stroke-opacity:.5}.dim{opacity:.07}
+text{pointer-events:none;font-size:11px;fill:#c9d1d9;text-anchor:middle}
+</style></head><body>
+<div id="ui"><span style="color:#00ff41">$ grep -i</span><input id="q" placeholder="search skill…" autocomplete="off"></div>
+<div id="leg"></div><div id="info">hover a node · drag · scroll to zoom · click to pin</div>
+<svg><defs><filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="z"></g></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const D=__DATA__,svg=d3.select("svg"),z=d3.select("#z"),info=d3.select("#info");
+let W=innerWidth,H=innerHeight;
+svg.call(d3.zoom().scaleExtent([.3,4]).on("zoom",e=>z.attr("transform",e.transform)));
+const nb={};D.nodes.forEach(n=>nb[n.id]=new Set([n.id]));D.links.forEach(l=>{nb[l.source].add(l.target);nb[l.target].add(l.source)});
+const R=n=>n.kind=="core"?30:n.kind=="cat"?17:6;
+const link=z.selectAll("line").data(D.links).join("line").attr("class","l").attr("stroke",l=>l.cross?"#7d8590":D.nodes.find(n=>n.id==(l.source.id||l.source)).color).attr("stroke-dasharray",l=>l.cross?"3 5":null);
+const node=z.selectAll("g.n").data(D.nodes).join("g").attr("class","n").style("cursor","pointer");
+node.append("circle").attr("r",R).attr("fill",n=>n.kind=="skill"?n.color:"#0d1117").attr("stroke",n=>n.color).attr("stroke-width",2.5).attr("filter","url(#g)");
+node.filter(n=>n.kind=="cat").append("circle").attr("r",6).attr("fill",n=>n.color);
+node.append("text").text(n=>n.label).attr("dy",n=>n.kind=="core"?4:-R(n)-6).style("font-weight",n=>n.kind=="skill"?400:700).style("fill",n=>n.kind=="skill"?"#c9d1d9":n.color).style("font-size",n=>n.kind=="skill"?"11px":"13px");
+const sim=d3.forceSimulation(D.nodes).force("link",d3.forceLink(D.links).id(d=>d.id).distance(l=>l.cross?120:(l.source.kind=="core"||l.target.kind=="core")?150:55).strength(l=>l.cross?.03:.9))
+ .force("charge",d3.forceManyBody().strength(n=>n.kind=="skill"?-90:-400)).force("c",d3.forceCenter(W/2,H/2)).force("col",d3.forceCollide(n=>R(n)+14))
+ .on("tick",()=>{link.attr("x1",l=>l.source.x).attr("y1",l=>l.source.y).attr("x2",l=>l.target.x).attr("y2",l=>l.target.y);node.attr("transform",n=>`translate(${n.x},${n.y})`)});
+node.call(d3.drag().on("start",(e,n)=>{if(!e.active)sim.alphaTarget(.3).restart();n.fx=n.x;n.fy=n.y}).on("drag",(e,n)=>{n.fx=e.x;n.fy=e.y}).on("end",(e,n)=>{if(!e.active)sim.alphaTarget(0);if(!n.pin){n.fx=n.fy=null}}));
+let pinned=null;
+function focus(set,msg){node.classed("dim",n=>set&&!set.has(n.id));link.classed("dim",l=>set&&!(set.has(l.source.id)&&set.has(l.target.id)));info.text(msg||"hover a node · drag · scroll to zoom · click to pin")}
+const sel=n=>focus(nb[n.id],`> ${n.label}  [${D.cats[n.cat]||"core"}]  → ${[...nb[n.id]].length-1} connections`);
+node.on("mouseover",(e,n)=>{if(!pinned)sel(n)}).on("mouseout",()=>{if(!pinned)focus(null)})
+ .on("click",(e,n)=>{e.stopPropagation();pinned=pinned==n?null:n;D.nodes.forEach(m=>m.pin=false);if(pinned){sel(n)}else focus(null)});
+svg.on("click",()=>{pinned=null;focus(null)});
+d3.select("#q").on("input",function(){const v=this.value.toLowerCase().trim();if(!v)return focus(null);const s=new Set(D.nodes.filter(n=>n.label.toLowerCase().includes(v)).flatMap(n=>[...nb[n.id]]));focus(s.size?s:new Set(),s.size?`> ${s.size} nodes matched`:"> no match")});
+d3.select("#leg").selectAll("span").data(Object.entries(D.cats)).join("span").style("color",([id])=>D.nodes.find(n=>n.cat==id).color).text(([,l])=>"● "+l)
+ .on("mouseover",(e,[id])=>focus(new Set(D.nodes.filter(n=>n.cat==id||n.kind=="core").map(n=>n.id)),"> category: "+D.cats[id])).on("mouseout",()=>focus(null));
+</script></body></html>

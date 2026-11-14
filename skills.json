@@ -1,0 +1,29 @@
+{
+  "center": "ZAIN",
+  "categories": [
+    {"id": "lang", "label": "Languages", "color": "#00ff41",
+     "skills": ["Python", "Java", "TypeScript", "JavaScript", "Kotlin", "C++", "PHP", "R", "Bash"]},
+    {"id": "ml", "label": "ML & AI", "color": "#00e5ff",
+     "skills": ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "Pandas", "NumPy", "Matplotlib", "LLMs", "RAG", "Fine-tuning", "CNN", "VAE", "GAN", "Random Forest"]},
+    {"id": "sem", "label": "Semantic Web", "color": "#c77dff",
+     "skills": ["RDF", "OWL", "SPARQL", "Knowledge Graphs", "Ontology Engineering"]},
+    {"id": "mas", "label": "Multi-Agent", "color": "#ff9e00",
+     "skills": ["JaCaMo", "AnyLogic", "Repast Simphony"]},
+    {"id": "web", "label": "Backend & Frontend", "color": "#ff4d6d",
+     "skills": ["Spring Boot", "FastAPI", "Django", "Laravel", "REST", "GraphQL", "MySQL", "Supabase", "React", "Angular", "Vue.js", "Tailwind"]},
+    {"id": "iot", "label": "IoT & Embedded", "color": "#ffd60a",
+     "skills": ["ESP32", "Arduino", "MicroPython", "CircuitPython", "MQTT", "CoAP", "LoRa", "BLE"]},
+    {"id": "cloud", "label": "Cloud & DevOps", "color": "#4cc9f0",
+     "skills": ["AWS", "Docker", "Kubernetes", "Linux", "GitHub Actions", "GitLab CI/CD", "Jenkins"]},
+    {"id": "tools", "label": "Tools", "color": "#b8f2e6",
+     "skills": ["Git", "GitHub", "Jupyter", "Kaggle", "Google Colab"]}
+  ],
+  "links": [
+    ["Python", "PyTorch"], ["Python", "FastAPI"], ["Python", "Django"], ["Python", "MicroPython"],
+    ["Java", "Spring Boot"], ["Java", "JaCaMo"], ["PHP", "Laravel"], ["TypeScript", "React"],
+    ["TypeScript", "Angular"], ["JavaScript", "Vue.js"], ["C++", "Arduino"], ["Bash", "Linux"],
+    ["LLMs", "RAG"], ["LLMs", "Hugging Face"], ["RAG", "Knowledge Graphs"], ["JaCaMo", "RAG"],
+    ["Knowledge Graphs", "SPARQL"], ["ESP32", "MQTT"], ["Docker", "Kubernetes"],
+    ["GitHub", "GitHub Actions"], ["Git", "GitHub"], ["Jupyter", "Google Colab"], ["Python", "Jupyter"]
+  ]
+}
