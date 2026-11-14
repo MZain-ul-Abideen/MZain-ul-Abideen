@@ -1,4 +1,5 @@
 """skills.json -> assets/skills-graph.svg (README) + docs/index.html (interactive)."""
+import html; esc = html.escape
 import json, math, random
 import networkx as nx
 
@@ -44,11 +45,11 @@ for u, v, d in G.edges(data=True):
 for i, (k, (x, y)) in enumerate(XY.items()):
     m = meta[k]; dl = f'animation-delay:-{(i * .37) % 5:.2f}s'
     if m["kind"] == "core":
-        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><circle class="r" r="34" fill="none" stroke="#00ff41" stroke-width="2"/><circle r="28" fill="#0d1117" stroke="#00ff41" stroke-width="2.5" filter="url(#g)"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#00ff41">{label(k)}</text></g>')
+        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><circle class="r" r="34" fill="none" stroke="#00ff41" stroke-width="2"/><circle r="28" fill="#0d1117" stroke="#00ff41" stroke-width="2.5" filter="url(#g)"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#00ff41">{esc(label(k))}</text></g>')
     elif m["kind"] == "cat":
-        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><g class="n" style="{dl}"><circle r="17" fill="#0d1117" stroke="{m["color"]}" stroke-width="2.5" filter="url(#g)"/><circle r="6" fill="{m["color"]}"/><text y="-26" text-anchor="middle" font-size="13" font-weight="700" fill="{m["color"]}">{label(k)}</text></g></g>')
+        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><g class="n" style="{dl}"><circle r="17" fill="#0d1117" stroke="{m["color"]}" stroke-width="2.5" filter="url(#g)"/><circle r="6" fill="{m["color"]}"/><text y="-26" text-anchor="middle" font-size="13" font-weight="700" fill="{m["color"]}">{esc(label(k))}</text></g></g>')
     else:
-        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><g class="n" style="{dl}"><circle r="5" fill="{m["color"]}" filter="url(#g)"/><text y="-11" text-anchor="middle" font-size="10.5" fill="#c9d1d9">{label(k)}</text></g></g>')
+        o.append(f'<g transform="translate({x:.0f},{y:.0f})"><g class="n" style="{dl}"><circle r="5" fill="{m["color"]}" filter="url(#g)"/><text y="-11" text-anchor="middle" font-size="10.5" fill="#c9d1d9">{esc(label(k))}</text></g></g>')
 o.append(f'<rect width="{W}" height="{H}" fill="url(#v)"/><text x="18" y="{H-16}" font-size="11" fill="#00ff41" opacity=".7">$ ./graph --nodes {G.number_of_nodes()} --edges {G.number_of_edges()}</text></svg>')
 open("assets/skills-graph.svg", "w", encoding="utf-8").write("\n".join(o))
 
