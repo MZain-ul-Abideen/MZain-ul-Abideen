@@ -100,11 +100,6 @@ Full record on [LinkedIn](https://www.linkedin.com/in/muhammad-zain-ul-abideen-1
 ## [ 05 ] STATS.EXE
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=MZain-ul-Abideen&show_icons=true&hide_border=true&count_private=true&include_all_commits=true&bg_color=0D1117&title_color=00FF41&text_color=00FF41&icon_color=00FF41" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MZain-ul-Abideen&layout=compact&langs_count=8&hide_border=true&bg_color=0D1117&title_color=00FF41&text_color=00FF41" alt="Top languages" />
-</p>
-
-<p align="center">
   <img src="https://streak-stats.demolab.com?user=MZain-ul-Abideen&hide_border=true&background=0D1117&ring=00FF41&fire=00FF41&currStreakNum=00FF41&sideNums=00FF41&currStreakLabel=00FF41&sideLabels=00FF41&dates=00B32C" alt="GitHub streak" />
 </p>
 
