@@ -1,5 +1,5 @@
 {
-  "center": "ZAIN",
+  "center": "ZAYN",
   "categories": [
     {"id": "lang", "label": "Languages", "color": "#00ff41",
      "skills": ["Python", "Java", "TypeScript", "JavaScript", "Kotlin", "C++", "PHP", "R", "Bash"]},
