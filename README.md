@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/profile-banner.png" alt="Muhammad Zain ul Abideen" width="100%">
+  <img src="./assets/profile-banner.png" alt="Zayn Khan" width="100%">
 </p>
 
 <div align="center">
@@ -11,7 +11,7 @@
  / /_  / ___ \ | || |\  |
 /____|/_/   \_\___|_| \_|
 
-MUHAMMAD ZAIN UL ABIDEEN :: ENGINEER - DEVELOPER - RESEARCHER
+Zayn Khan :: ENGINEER - DEVELOPER - RESEARCHER
 -----------------------------------------------------------------------------------------------------------
 SYS.STATUS ................ ONLINE
 MODE ....... BUILD / SHIP / REPEAT
@@ -24,7 +24,7 @@ MODE ....... BUILD / SHIP / REPEAT
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/muhammad-zain-ul-abideen-1b4219253/"><img src="https://img.shields.io/badge/LINKEDIN-CONNECT-0D1117?style=for-the-badge&logo=linkedin&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/zayn-khan-1b4219253/"><img src="https://img.shields.io/badge/LINKEDIN-CONNECT-0D1117?style=for-the-badge&logo=linkedin&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="LinkedIn"></a>
   <a href="https://github.com/MZain-ul-Abideen"><img src="https://img.shields.io/github/followers/MZain-ul-Abideen?label=FOLLOWERS&style=for-the-badge&logo=github&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="GitHub followers"></a>
   <a href="https://github.com/MZain-ul-Abideen"><img src="https://hits.sh/github.com/MZain-ul-Abideen.svg?style=for-the-badge&label=VISITORS&labelColor=0D1117&color=00FF41" alt="Profile visitors"></a>
 </p>
@@ -40,7 +40,7 @@ Software engineering graduate who turns ideas into reliable,
 well-designed products across web, mobile and backend platforms.
 Clean code, solid UX, and a habit of picking up new tools fast.
 
-NAME ................. Muhammad Zain ul Abideen
+NAME ................. Zayn Khan
 ROLE ................. Recent Graduate
 LOCATION ............. Paris, France
 CURRENTLY LEARNING ... AI/ML, System design, IoT, Cloud, Cyber Security, Networking
@@ -93,7 +93,7 @@ $ tail -n 5 career.log
 
 ```
 
-Full record on [LinkedIn](https://www.linkedin.com/in/muhammad-zain-ul-abideen-1b4219253/).
+Full record on [LinkedIn](https://www.linkedin.com/in/zayn-khan-1b4219253/).
 
 ---
 
@@ -108,14 +108,14 @@ Full record on [LinkedIn](https://www.linkedin.com/in/muhammad-zain-ul-abideen-1
 ## [ 06 ] CONTACT.COM
 
 ```text
-$ ping zain
+$ ping zayn
 
-  LINKEDIN ..... linkedin.com/in/muhammad-zain-ul-abideen-1b4219253
-  EMAIL ........ mabideen87@outlook.com
+  LINKEDIN ..... linkedin.com/in/zayn-khan-1b4219253
+  EMAIL ........ reach.zaynn@gmail.com
 ```
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/muhammad-zain-ul-abideen-1b4219253/"><img src="https://img.shields.io/badge/LINKEDIN-0D1117?style=for-the-badge&logo=linkedin&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/zayn-khan-1b4219253/"><img src="https://img.shields.io/badge/LINKEDIN-0D1117?style=for-the-badge&logo=linkedin&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="LinkedIn"></a>
   <a href="mailto:mabideen87@outlook.com"><img src="https://img.shields.io/badge/EMAIL-0D1117?style=for-the-badge&logo=gmail&logoColor=00FF41&labelColor=0D1117&color=00FF41" alt="Email"></a>
 </p>
 
